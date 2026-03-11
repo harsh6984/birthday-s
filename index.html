@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday Utkarsh</title>
+
+<style>
+
+body{
+margin:0;
+overflow:hidden;
+font-family:Arial;
+text-align:center;
+color:white;
+
+background:linear-gradient(270deg,#ff4e50,#fc913a,#f9d423,#24c6dc);
+background-size:600% 600%;
+animation:bg 15s ease infinite;
+}
+
+@keyframes bg{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+h1{
+margin-top:100px;
+font-size:60px;
+animation:glow 2s infinite alternate;
+}
+
+@keyframes glow{
+from{text-shadow:0 0 10px white;}
+to{text-shadow:0 0 30px yellow;}
+}
+
+#message{
+font-size:28px;
+margin-top:20px;
+}
+
+/* balloons */
+
+.balloon{
+position:absolute;
+bottom:-120px;
+width:60px;
+height:80px;
+border-radius:50%;
+animation:float 10s linear infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(0);}
+100%{transform:translateY(-120vh);}
+}
+
+/* confetti */
+
+.confetti{
+position:absolute;
+width:10px;
+height:10px;
+animation:fall 5s linear infinite;
+}
+
+@keyframes fall{
+0%{transform:translateY(-10vh) rotate(0);}
+100%{transform:translateY(110vh) rotate(360deg);}
+}
+
+/* cake animation */
+
+#cake{
+font-size:80px;
+margin-top:30px;
+animation:bounce 2s infinite;
+}
+
+@keyframes bounce{
+0%{transform:translateY(0);}
+50%{transform:translateY(-20px);}
+100%{transform:translateY(0);}
+}
+
+/* fireworks */
+
+.firework{
+position:absolute;
+width:8px;
+height:8px;
+border-radius:50%;
+animation:explode 1s ease-out;
+}
+
+@keyframes explode{
+0%{transform:scale(1);}
+100%{transform:scale(8);opacity:0;}
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>🎉 Happy Birthday Utkarsh 🎉</h1>
+
+<div id="cake">🎂</div>
+
+<div id="message">Welcome to Utkarsh's Birthday Celebration!</div>
+
+<script>
+
+/* balloons */
+
+for(let i=0;i<30;i++){
+let b=document.createElement("div");
+b.className="balloon";
+b.style.left=Math.random()*100+"vw";
+b.style.background="hsl("+Math.random()*360+",80%,60%)";
+b.style.animationDuration=(6+Math.random()*5)+"s";
+document.body.appendChild(b);
+}
+
+/* confetti */
+
+for(let i=0;i<120;i++){
+let c=document.createElement("div");
+c.className="confetti";
+c.style.left=Math.random()*100+"vw";
+c.style.background="hsl("+Math.random()*360+",90%,60%)";
+c.style.animationDuration=(3+Math.random()*5)+"s";
+document.body.appendChild(c);
+}
+
+/* fireworks */
+
+function firework(){
+let f=document.createElement("div");
+f.className="firework";
+f.style.left=Math.random()*100+"vw";
+f.style.top=Math.random()*60+"vh";
+f.style.background="hsl("+Math.random()*360+",100%,60%)";
+document.body.appendChild(f);
+
+setTimeout(()=>{f.remove()},1000);
+}
+
+setInterval(firework,700);
+
+/* birthday messages */
+
+let messages=[
+"🎈 Let's celebrate Utkarsh's Birthday!",
+"🎁 Wishing you happiness and success!",
+"🎂 May all your dreams come true!",
+"🎊 Have a fantastic year ahead!",
+"🎉 Enjoy your special day Utkarsh!"
+];
+
+let i=0;
+
+setInterval(()=>{
+document.getElementById("message").innerHTML=messages[i];
+i=(i+1)%messages.length;
+},5000);
+
+/* 5 minute celebration timer */
+
+let time=300;
+
+let timer=setInterval(()=>{
+
+time--;
+
+if(time<=0){
+
+clearInterval(timer);
+
+document.getElementById("message").innerHTML=
+"🎆 5 Minutes Celebration Completed! Happy Birthday Utkarsh! 🎆";
+
+}
+
+},1000);
+
+</script>
+
+</body>
+</html>
